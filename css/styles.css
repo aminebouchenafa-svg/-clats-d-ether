@@ -1,0 +1,429 @@
+/* ═══════════════════════════════════════════════════════════════════════
+   ÉCLATS D'ÉTHER — Feuille de style
+   Parchemin sombre, reflets irisés, filaments d'or et d'argent.
+   ═══════════════════════════════════════════════════════════════════════ */
+
+:root {
+  --bg-0: #0d0a16;
+  --bg-1: #15101f;
+  --bg-2: #1d1730;
+  --ink: #ece3d0;
+  --ink-soft: #b7ac96;
+  --ink-faint: #7b7263;
+
+  --gold: #e8c66a;
+  --gold-bright: #f6e3a3;
+  --gold-deep: #a87b30;
+  --silver: #d8dde6;
+
+  --parchment-a: #2a2236;
+  --parchment-b: #1a1526;
+
+  --line: rgba(232, 198, 106, 0.22);
+  --shadow: 0 18px 40px rgba(0, 0, 0, 0.55);
+
+  --serif: 'Cormorant Garamond', 'Iowan Old Style', Georgia, serif;
+  --display: 'Cinzel', 'Cormorant Garamond', serif;
+
+  --card-w: clamp(74px, 11vw, 104px);
+}
+
+/* ── Palettes de tribus ───────────────────────────────────────────── */
+.tribe-opal   { --t-light:#cdeeff; --t-mid:#7fcbef; --t-deep:#21506e; --t-glow:#9fe0ff; }
+.tribe-fer    { --t-light:#f0d9a6; --t-mid:#c89a55; --t-deep:#4a3a22; --t-glow:#e8be73; }
+.tribe-flamme { --t-light:#cdd6ff; --t-mid:#7f8fff; --t-deep:#26306b; --t-glow:#9aa8ff; }
+.tribe-fond   { --t-light:#bff0dd; --t-mid:#4fc6a6; --t-deep:#114038; --t-glow:#74e5c2; }
+
+.inv-brise       { --t-light:#dfeaff; --t-mid:#9fb6e6; --t-deep:#2c3550; --t-glow:#cfe0ff; }
+.inv-convergence { --t-light:#f4e6c0; --t-mid:#d8b873; --t-deep:#473720; --t-glow:#f6e3a3; }
+.inv-eclipse     { --t-light:#e8d7ff; --t-mid:#b08ff0; --t-deep:#2d1f4d; --t-glow:#d6bdff; }
+
+/* ── Base ─────────────────────────────────────────────────────────── */
+* { box-sizing: border-box; }
+html, body { height: 100%; }
+body {
+  margin: 0;
+  font-family: var(--serif);
+  color: var(--ink);
+  background:
+    radial-gradient(1200px 700px at 50% -10%, #241a3a 0%, transparent 60%),
+    radial-gradient(900px 600px at 110% 110%, #0f2b2b 0%, transparent 55%),
+    linear-gradient(160deg, var(--bg-1), var(--bg-0) 70%);
+  background-attachment: fixed;
+  min-height: 100vh;
+  overflow-x: hidden;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Voile irisé animé en arrière-plan (aurore d'Éther). */
+.aurora {
+  position: fixed; inset: -20%;
+  z-index: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(40% 30% at 20% 30%, rgba(127,203,239,0.10), transparent 60%),
+    radial-gradient(35% 28% at 80% 25%, rgba(176,143,240,0.10), transparent 60%),
+    radial-gradient(45% 35% at 65% 80%, rgba(79,198,166,0.09), transparent 60%),
+    radial-gradient(30% 25% at 30% 75%, rgba(232,198,106,0.07), transparent 60%);
+  filter: blur(8px);
+  animation: drift 26s ease-in-out infinite alternate;
+}
+@keyframes drift {
+  0%   { transform: translate3d(0,0,0) scale(1); }
+  100% { transform: translate3d(-3%, 2%, 0) scale(1.08); }
+}
+
+/* ── Topbar ───────────────────────────────────────────────────────── */
+.topbar {
+  position: relative; z-index: 2;
+  display: flex; align-items: center; justify-content: space-between;
+  gap: 12px; flex-wrap: wrap;
+  padding: 14px clamp(12px, 4vw, 32px);
+  border-bottom: 1px solid var(--line);
+  background: linear-gradient(180deg, rgba(20,15,30,0.7), transparent);
+  backdrop-filter: blur(4px);
+}
+.brand { display: flex; align-items: center; gap: 12px; }
+.brand-sigil {
+  font-size: 1.4rem; color: var(--gold);
+  text-shadow: 0 0 14px rgba(232,198,106,0.6);
+  animation: pulse 4s ease-in-out infinite;
+}
+@keyframes pulse { 0%,100%{opacity:.8} 50%{opacity:1; text-shadow:0 0 22px rgba(246,227,163,.85)} }
+.topbar h1 {
+  margin: 0; font-family: var(--display); font-weight: 700;
+  font-size: clamp(1.05rem, 3.4vw, 1.7rem); letter-spacing: 0.14em;
+  background: linear-gradient(180deg, var(--gold-bright), var(--gold-deep));
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+.topbar-actions { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.round-info { color: var(--ink-soft); font-size: .95rem; font-style: italic; }
+.ghost-btn {
+  font-family: var(--display); font-size: .72rem; letter-spacing: .12em;
+  text-transform: uppercase; color: var(--gold);
+  background: transparent; border: 1px solid var(--line);
+  padding: 8px 14px; border-radius: 999px; cursor: pointer;
+  transition: all .25s ease;
+}
+.ghost-btn:hover { border-color: var(--gold); background: rgba(232,198,106,.08); box-shadow: 0 0 18px rgba(232,198,106,.2); }
+
+/* ── Table de jeu ─────────────────────────────────────────────────── */
+.table {
+  position: relative; z-index: 1;
+  max-width: 1100px; margin: 0 auto;
+  padding: clamp(14px, 3vw, 28px);
+  display: flex; flex-direction: column; gap: clamp(16px, 3vw, 28px);
+  min-height: calc(100vh - 64px);
+}
+
+/* ── Adversaires ──────────────────────────────────────────────────── */
+.opponents {
+  display: flex; gap: 14px; flex-wrap: wrap; justify-content: center;
+}
+.opponent {
+  display: flex; align-items: center; gap: 12px;
+  padding: 10px 16px; border-radius: 14px;
+  border: 1px solid var(--line);
+  background: linear-gradient(150deg, rgba(42,34,54,.55), rgba(20,16,30,.5));
+  min-width: 180px;
+  transition: all .3s ease;
+}
+.opponent.is-turn {
+  border-color: var(--t-glow);
+  box-shadow: 0 0 26px -4px var(--t-glow), inset 0 0 20px -10px var(--t-glow);
+  transform: translateY(-2px);
+}
+.opp-emblem { width: 42px; height: 42px; flex: 0 0 42px;
+  filter: drop-shadow(0 0 6px var(--t-glow)); }
+.opp-name { font-family: var(--display); font-size: .9rem; letter-spacing: .06em; color: var(--ink); }
+.opp-meta { font-size: .82rem; color: var(--ink-soft); font-style: italic; }
+.opp-cards { display: flex; align-items: center; gap: 3px; margin-top: 5px; }
+.mini-card {
+  width: 9px; height: 14px; border-radius: 2px;
+  background: linear-gradient(150deg, var(--t-mid), var(--t-deep));
+  border: .5px solid var(--line); display: inline-block;
+}
+.opp-count {
+  margin-left: 6px; font-family: var(--display); font-size: .8rem;
+  color: var(--gold);
+}
+
+/* ── Zone centrale ────────────────────────────────────────────────── */
+.center {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center; gap: clamp(14px, 4vw, 40px);
+}
+.pile-group, .feed { display: flex; flex-direction: column; gap: 8px; }
+.feed { align-items: flex-end; text-align: right; }
+.pile-label {
+  font-family: var(--display); font-size: .64rem; letter-spacing: .2em;
+  text-transform: uppercase; color: var(--ink-faint);
+}
+.courant { display: flex; flex-direction: column; align-items: center; gap: 10px; }
+.active-tribe {
+  font-family: var(--display); font-size: .82rem; letter-spacing: .08em;
+  color: var(--ink); display: flex; align-items: center; gap: 8px;
+  min-height: 1.2em;
+}
+.active-tribe .dot { width: 11px; height: 11px; border-radius: 50%;
+  background: var(--t-glow); box-shadow: 0 0 10px var(--t-glow); }
+.direction { font-size: .8rem; color: var(--ink-soft); font-style: italic; letter-spacing: .05em; }
+
+.pile {
+  width: var(--card-w); aspect-ratio: 5/7; position: relative;
+  display: flex; align-items: center; justify-content: center;
+}
+.pile.draw { cursor: pointer; }
+.pile.draw:hover .card.back { transform: translateY(-4px) rotate(-1deg); box-shadow: var(--shadow), 0 0 22px rgba(232,198,106,.25); }
+.pile-count, .opp-count { user-select: none; }
+.pile-count {
+  position: absolute; bottom: -22px; left: 50%; transform: translateX(-50%);
+  font-family: var(--display); font-size: .72rem; color: var(--ink-faint);
+}
+.pile-empty {
+  width: var(--card-w); aspect-ratio: 5/7; border-radius: 12px;
+  border: 1px dashed var(--line); display: flex; align-items: center;
+  justify-content: center; color: var(--ink-faint); font-size: 1.4rem;
+}
+.discard .card { box-shadow: var(--shadow), 0 0 30px -8px var(--t-glow); }
+
+.log { list-style: none; margin: 0; padding: 0; font-size: .82rem;
+  color: var(--ink-soft); display: flex; flex-direction: column; gap: 4px;
+  max-width: 240px; }
+.log li { font-style: italic; opacity: .9; line-height: 1.25; }
+.log li:first-child { color: var(--ink); }
+
+/* ── Carte ────────────────────────────────────────────────────────── */
+.card {
+  width: var(--card-w); aspect-ratio: 5/7; border-radius: 12px;
+  position: relative; overflow: hidden;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  user-select: none;
+}
+.card.face {
+  background:
+    radial-gradient(120% 90% at 50% 8%, color-mix(in srgb, var(--t-mid) 38%, transparent), transparent 70%),
+    linear-gradient(155deg, var(--parchment-a), var(--parchment-b));
+  border: 1px solid color-mix(in srgb, var(--t-glow) 45%, var(--gold-deep));
+  box-shadow: var(--shadow);
+  color: var(--t-light);
+}
+/* Liseré d'or intérieur (feuille d'or). */
+.card.face::before {
+  content: ""; position: absolute; inset: 5px; border-radius: 8px;
+  border: 1px solid rgba(232,198,106,.4);
+  box-shadow: inset 0 0 14px -6px var(--t-glow);
+  pointer-events: none;
+}
+/* Grain de parchemin / reflet irisé. */
+.card.face::after {
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  background:
+    radial-gradient(60% 40% at 30% 12%, rgba(255,255,255,.10), transparent 60%),
+    repeating-linear-gradient(115deg, rgba(255,255,255,.018) 0 2px, transparent 2px 5px);
+  mix-blend-mode: screen;
+}
+.card-art { width: 64%; height: 52%; display: flex; align-items: center; justify-content: center; }
+.card-art .art { width: 100%; height: 100%; }
+.card-name {
+  position: absolute; bottom: 9px; left: 0; right: 0; text-align: center;
+  font-family: var(--display); font-size: .5rem; letter-spacing: .08em;
+  text-transform: uppercase; color: var(--gold-bright);
+  text-shadow: 0 0 8px rgba(0,0,0,.6); padding: 0 6px;
+}
+.card-corner {
+  position: absolute; font-family: var(--display); font-weight: 700;
+  font-size: clamp(.85rem, 2.4vw, 1.15rem); color: var(--t-light);
+  text-shadow: 0 0 8px var(--t-glow);
+}
+.card-corner.tl { top: 7px; left: 9px; }
+.card-corner.br { bottom: 22px; right: 9px; transform: rotate(180deg); }
+.invocation .card-corner .glyph-mark { color: var(--gold); font-size: .8em; }
+
+/* Dos de carte. */
+.card.back {
+  background:
+    radial-gradient(70% 55% at 50% 50%, rgba(232,198,106,.10), transparent 60%),
+    linear-gradient(155deg, #211a33, #120e1d);
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow);
+}
+.card.back::before {
+  content: ""; position: absolute; inset: 6px; border-radius: 8px;
+  border: 1px solid rgba(232,198,106,.28);
+}
+.back-sigil { font-size: 1.6rem; color: rgba(232,198,106,.5);
+  text-shadow: 0 0 14px rgba(232,198,106,.4); }
+
+/* Traits des emblèmes SVG. */
+.art .emblem-stroke path,
+.art .emblem-stroke circle,
+.art .emblem-corona path,
+.art .emblem-crescent {
+  fill: none; stroke: var(--gold-bright); stroke-width: 2.4;
+  stroke-linecap: round; stroke-linejoin: round;
+  filter: drop-shadow(0 0 3px var(--t-glow));
+}
+.art .emblem-star path { fill: var(--gold-bright); stroke: none;
+  filter: drop-shadow(0 0 4px var(--gold)); }
+.art .emblem-disc { fill: rgba(10,8,18,.85); stroke: var(--gold-deep); stroke-width: 1.5; }
+.art .emblem-crescent { fill: var(--t-light); stroke: none; opacity: .85; }
+
+/* ── Main du joueur ───────────────────────────────────────────────── */
+.player { display: flex; flex-direction: column; gap: 14px; margin-top: auto; }
+.player-bar {
+  display: flex; align-items: center; justify-content: space-between;
+  gap: 12px; flex-wrap: wrap;
+}
+.hint { font-style: italic; color: var(--ink-soft); font-size: .95rem; }
+.player-actions { display: flex; align-items: center; gap: 10px; }
+.hand-count { font-family: var(--display); font-size: .75rem; color: var(--ink-faint);
+  letter-spacing: .08em; text-transform: uppercase; }
+
+.hand {
+  display: flex; justify-content: center; align-items: flex-end;
+  flex-wrap: wrap; gap: 8px;
+  padding: 8px 4px 4px;
+  min-height: calc(var(--card-w) * 1.4);
+}
+.hand .card.face {
+  transition: transform .2s ease, box-shadow .2s ease, filter .2s ease;
+  cursor: default;
+}
+.hand .card.face.playable {
+  cursor: pointer;
+  box-shadow: var(--shadow), 0 0 22px -4px var(--t-glow);
+}
+.hand .card.face.playable:hover {
+  transform: translateY(-14px) scale(1.04);
+  box-shadow: var(--shadow), 0 0 34px -2px var(--t-glow);
+}
+.hand .card.face:not(.playable) { filter: grayscale(.55) brightness(.72); opacity: .82; }
+
+/* ── Boutons d'action ─────────────────────────────────────────────── */
+.action-btn {
+  font-family: var(--display); font-size: .76rem; letter-spacing: .1em;
+  text-transform: uppercase; cursor: pointer;
+  padding: 11px 20px; border-radius: 999px;
+  color: var(--bg-0);
+  background: linear-gradient(180deg, var(--gold-bright), var(--gold-deep));
+  border: 1px solid var(--gold-bright);
+  box-shadow: 0 6px 20px -6px rgba(232,198,106,.6);
+  transition: all .25s ease;
+}
+.action-btn:hover:not(:disabled) { transform: translateY(-2px); box-shadow: 0 10px 26px -6px rgba(232,198,106,.7); }
+.action-btn:disabled { opacity: .35; cursor: not-allowed; filter: grayscale(.4); }
+.action-btn.subtle {
+  background: transparent; color: var(--gold); border: 1px solid var(--line);
+  box-shadow: none;
+}
+.action-btn.subtle:hover { border-color: var(--gold); background: rgba(232,198,106,.08); }
+.action-btn.primary { margin-top: 18px; padding: 13px 30px; font-size: .82rem; }
+
+/* ── Messages éphémères ───────────────────────────────────────────── */
+.flash {
+  position: fixed; left: 50%; bottom: 22px; transform: translate(-50%, 30px);
+  z-index: 50; padding: 12px 22px; border-radius: 999px;
+  background: rgba(20,15,30,.92); border: 1px solid var(--line);
+  color: var(--gold-bright); font-style: italic;
+  box-shadow: var(--shadow), 0 0 22px -6px rgba(232,198,106,.4);
+  opacity: 0; pointer-events: none; transition: all .35s ease;
+}
+.flash.show { opacity: 1; transform: translate(-50%, 0); }
+
+/* ── Modales ──────────────────────────────────────────────────────── */
+.modal {
+  position: fixed; inset: 0; z-index: 100;
+  display: none; align-items: center; justify-content: center;
+  padding: 20px;
+  background: radial-gradient(circle at 50% 40%, rgba(20,15,35,.78), rgba(5,4,10,.92));
+  backdrop-filter: blur(6px);
+}
+.modal.open { display: flex; animation: fade .3s ease; }
+@keyframes fade { from { opacity: 0; } to { opacity: 1; } }
+.modal-card {
+  width: min(520px, 94vw); max-height: 88vh; overflow: auto;
+  padding: clamp(22px, 4vw, 36px);
+  border-radius: 18px; text-align: center;
+  background:
+    radial-gradient(120% 80% at 50% 0%, rgba(42,34,54,.95), rgba(18,14,28,.97));
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow), 0 0 60px -20px var(--gold);
+  animation: rise .35s ease;
+}
+@keyframes rise { from { transform: translateY(16px); opacity: 0; } to { transform: none; opacity: 1; } }
+.modal-card h2 {
+  font-family: var(--display); font-weight: 700; letter-spacing: .1em;
+  margin: 0 0 6px; font-size: 1.5rem;
+  background: linear-gradient(180deg, var(--gold-bright), var(--gold-deep));
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+.modal-sub { color: var(--ink-soft); font-style: italic; margin: 0 0 20px; }
+
+/* Choix de tribu. */
+.tribe-options { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.tribe-pick {
+  display: flex; flex-direction: column; align-items: center; gap: 6px;
+  padding: 16px 10px; border-radius: 14px; cursor: pointer;
+  background: linear-gradient(155deg, color-mix(in srgb, var(--t-deep) 70%, transparent), rgba(18,14,28,.7));
+  border: 1px solid color-mix(in srgb, var(--t-glow) 45%, var(--line));
+  color: var(--t-light); transition: all .25s ease;
+}
+.tribe-pick:hover { transform: translateY(-3px); box-shadow: 0 0 26px -6px var(--t-glow); border-color: var(--t-glow); }
+.pick-emblem { width: 46px; height: 46px; filter: drop-shadow(0 0 6px var(--t-glow)); }
+.pick-name { font-family: var(--display); font-size: .9rem; letter-spacing: .06em; }
+.pick-el { font-size: .78rem; color: var(--ink-soft); font-style: italic; }
+
+/* Tableau des scores. */
+.score-table { width: 100%; border-collapse: collapse; margin-top: 6px; }
+.score-table th {
+  font-family: var(--display); font-size: .66rem; letter-spacing: .12em;
+  text-transform: uppercase; color: var(--ink-faint); padding: 6px 8px;
+  border-bottom: 1px solid var(--line); text-align: left;
+}
+.score-table td { padding: 10px 8px; border-bottom: 1px solid rgba(232,198,106,.1);
+  font-size: 1.05rem; }
+.score-table td .dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%;
+  margin-right: 8px; background: var(--t-glow); box-shadow: 0 0 8px var(--t-glow); }
+.score-table .num { text-align: right; font-family: var(--display); }
+.score-table .total { color: var(--gold-bright); }
+.score-table tr.is-winner td { color: var(--gold-bright); font-weight: 600; }
+.score-table tr.is-winner .num.total { color: var(--gold-bright); }
+
+.grand-rituel {
+  font-family: var(--display); letter-spacing: .14em; color: var(--gold-bright);
+  font-size: 1.1rem; margin: 0 0 18px;
+  text-shadow: 0 0 18px rgba(246,227,163,.6);
+  animation: pulse 2.4s ease-in-out infinite;
+}
+.grand-rituel small { font-family: var(--serif); letter-spacing: 0; font-style: italic;
+  color: var(--ink-soft); font-size: .85rem; }
+
+/* Règles. */
+.modal-card.scroll { text-align: left; }
+.rules h3 { font-family: var(--display); color: var(--gold); letter-spacing: .08em;
+  font-size: .95rem; margin: 18px 0 6px; }
+.rules p, .rules li { color: var(--ink-soft); line-height: 1.5; font-size: 1rem; }
+.rules ul { margin: 6px 0; padding-left: 20px; }
+.rules em { color: var(--t-light); font-style: italic; }
+.rules strong, .rules p strong { color: var(--ink); }
+.rules .muted { color: var(--ink-faint); font-size: .92rem; font-style: italic; }
+
+/* ── Responsive ───────────────────────────────────────────────────── */
+@media (max-width: 720px) {
+  .center { grid-template-columns: 1fr; gap: 18px; }
+  .feed { align-items: center; text-align: center; }
+  .log { max-width: 100%; }
+  .pile-group, .feed { align-items: center; }
+  .opponent { min-width: 150px; flex: 1 1 150px; }
+}
+@media (max-width: 420px) {
+  .opp-meta { font-size: .74rem; }
+  .topbar h1 { letter-spacing: .08em; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .aurora, .brand-sigil, .grand-rituel { animation: none; }
+  * { transition: none !important; }
+}

@@ -1,0 +1,17 @@
+{
+  "name": "Éclats d'Éther",
+  "short_name": "Éclats",
+  "description": "Une joute rituelle de cartes pour stabiliser les courants d'Éther autour de votre clan.",
+  "lang": "fr",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#13101f",
+  "theme_color": "#13101f",
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" },
+    { "src": "icons/icon.svg", "sizes": "any", "type": "image/svg+xml" }
+  ]
+}

@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="34%" r="75%">
+      <stop offset="0%" stop-color="#2a1f44"/>
+      <stop offset="55%" stop-color="#160f24"/>
+      <stop offset="100%" stop-color="#0b0814"/>
+    </radialGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#f6e3a3"/>
+      <stop offset="100%" stop-color="#a87b30"/>
+    </linearGradient>
+    <filter id="glow" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="6" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+
+  <rect width="512" height="512" rx="112" fill="url(#bg)"/>
+  <rect x="26" y="26" width="460" height="460" rx="92" fill="none"
+        stroke="url(#gold)" stroke-width="3" opacity="0.55"/>
+
+  <!-- Éclat central : étoile à quatre branches (les quatre tribus convergentes) -->
+  <g filter="url(#glow)" transform="translate(256 256)">
+    <path d="M0 -150 L34 -34 L150 0 L34 34 L0 150 L-34 34 L-150 0 L-34 -34 Z"
+          fill="url(#gold)"/>
+    <path d="M0 -92 L20 -20 L92 0 L20 20 L0 92 L-20 20 L-92 0 L-20 -20 Z"
+          fill="#160f24" opacity="0.85"/>
+    <circle r="26" fill="url(#gold)"/>
+    <circle r="12" fill="#160f24"/>
+  </g>
+
+  <!-- petites lueurs d'éther -->
+  <g fill="#9fe0ff" opacity="0.8">
+    <circle cx="120" cy="150" r="5"/><circle cx="392" cy="160" r="4"/>
+    <circle cx="150" cy="380" r="4"/><circle cx="372" cy="372" r="5"/>
+  </g>
+</svg>
